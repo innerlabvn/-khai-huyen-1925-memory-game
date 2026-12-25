@@ -6,12 +6,8 @@
     "location": "asia-southeast1"
   },
   "hosting": {
-    "public": ".",
+    "public": ".firebase-hosting-public",
     "ignore": [
-      "firebase.json",
-      "firestore.rules",
-      "firestore.indexes.json",
-      "README.md",
       "**/.*",
       "**/node_modules/**"
     ],
@@ -25,6 +21,7 @@
           }
         ]
       }
-    ]
+    ],
+    "predeploy": "node prepare-hosting.mjs"
   }
 }
