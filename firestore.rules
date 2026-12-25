@@ -1,18 +1,43 @@
 rules_version = '2';
+// Private study data: learning_progress/{uid}, where uid is the Firebase Auth UID.
+// Required fields: state (serialized JSON, 2–400000 chars), recentEventIds
+// (serialized JSON, 2–100000 chars), updatedAt (server timestamp).
+// None grants permissions. The authenticated path, not a field, defines ownership.
+// Only exact document reads and transactional create/update are needed.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+    function uidUnchanged(uid) {
+      return isOwner(uid) && !('uid' in request.resource.data);
+    }
+    function uidNotModified(uid) {
+      return isOwner(uid) && !('uid' in request.resource.data);
+    }
+    function validString(value, minLen, maxLen) {
+      return value is string && value.size() >= minLen && value.size() <= maxLen;
+    }
+    function isValidProgress(data) {
+      let fields = ['state', 'recentEventIds', 'updatedAt'];
+      return data.keys().hasAll(fields) && data.keys().hasOnly(fields)
+        && validString(data.state, 2, 400000)
+        && validString(data.recentEventIds, 2, 100000)
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
     match /learning_progress/{uid} {
-      function owns() { return request.auth != null && request.auth.uid == uid; }
-      allow get: if owns();
-      allow list: if false;
-      allow create, update: if owns() &&
-        request.resource.data.keys().hasOnly(['state','recentEventIds','updatedAt']) &&
-        request.resource.data.state is string &&
-        request.resource.data.state.size() < 400000 &&
-        request.resource.data.recentEventIds is string &&
-        request.resource.data.recentEventIds.size() < 100000 &&
-        request.resource.data.updatedAt == request.time;
-      allow delete: if owns();
+      allow get: if isOwner(uid);
+      allow create: if uidUnchanged(uid) && isValidProgress(request.resource.data);
+      allow update: if uidNotModified(uid) && isValidProgress(request.resource.data);
+      // Reset is a validated replacement, not a document deletion.
+      allow list, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
