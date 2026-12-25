@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /learning_progress/{uid} {
+      function owns() { return request.auth != null && request.auth.uid == uid; }
+      allow get: if owns();
+      allow list: if false;
+      allow create, update: if owns() &&
+        request.resource.data.keys().hasOnly(['state','recentEventIds','updatedAt']) &&
+        request.resource.data.state is string &&
+        request.resource.data.state.size() < 400000 &&
+        request.resource.data.recentEventIds is string &&
+        request.resource.data.recentEventIds.size() < 100000 &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if owns();
+    }
+  }
+}
