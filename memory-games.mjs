@@ -1,0 +1,4 @@
+// Gợi ý được lấy nguyên từ câu Kinh Thánh, không tự viết lại nội dung.
+export function fadeCue(text,level=0){const words=text.split(/\s+/);if(level>=3)return words.map(()=> '▧').join(' ');if(level===2)return words.map((w,i)=>i%5===0?w:'▧').join(' ');return words.map((w,i)=>i%(level===1?3:2)===0?w:'▧').join(' ')}
+export function initialsCue(text){return text.split(/\s+/).map(word=>{const m=word.match(/\p{L}/u);return m?m[0]+'…':'▧'}).join(' ')}
+export function addressChoices(verse,pool,random=Math.random){let candidates=pool.filter(v=>v.id!==verse.id).sort((a,b)=>Number(b.chapter===verse.chapter)-Number(a.chapter===verse.chapter)||Math.abs(a.verse-verse.verse)-Math.abs(b.verse-verse.verse));let selected=[verse.id,...candidates.slice(0,3).map(v=>v.id)];for(let i=selected.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[selected[i],selected[j]]=[selected[j],selected[i]]}return selected}
