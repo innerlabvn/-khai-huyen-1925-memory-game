@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const output = join(root, '.firebase-hosting-public');
-const files = ['index.html', 'style.css', 'app.js', 'firebase-account.js', 'firebase-config.js', 'progress-core.mjs', 'speech-sections.mjs', 'favicon.svg', 'icon.png', 'manifest.webmanifest', 'book-reader.mjs', 'book-reader.css'];
+const files = ['index.html', 'style.css', 'app.js', 'firebase-account.js', 'firebase-config.js', 'progress-core.mjs', 'speech-sections.mjs', 'memory-games.mjs', 'favicon.svg', 'icon.png', 'manifest.webmanifest', 'book-reader.mjs', 'book-reader.css'];
 const data = JSON.parse(readFileSync(join(root, 'assets/data.json'), 'utf8'));
 if (data.verses.length !== 404 || data.scenes.length !== 145) throw new Error('Incomplete study dataset');
 if (readdirSync(join(root, 'assets/images'), { withFileTypes: true }).filter(f => f.isFile()).length !== 145) throw new Error('Incomplete image dataset');
