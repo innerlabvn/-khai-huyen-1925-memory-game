@@ -12,7 +12,7 @@
 
 Dữ liệu riêng nằm ở `learning_progress/{uid}`, Firebase Security Rules chỉ cho phép chính tài khoản đó đọc/ghi. Chế độ khách hoạt động khi chưa cấu hình. Màn hình hiển thị 500 hoạt động gần nhất; thời gian tính từ thao tác đọc/kiểm tra hoàn tất, không tính cửa sổ ẩn.
 
-## Hai nguồn hiển thị riêng
-- `assets/data.json` chứa 404 câu nguyên văn tiếng Việt 1925 và các hình Việt hóa. `title` của mỗi hình là **nhãn hình ghi nhớ**, không phải nhan đề của bài speech.
-- `speech-sections.mjs` chép 23 nhan đề (chương 1 chia hai phần) từ các trang mở đầu phần trong file PDF tiếng Hàn `khaihuyen.pdf` do người học cung cấp; mỗi mục có số trang, tiêu đề tiếng Hàn và bản dịch Việt. Đây là **tiêu đề diễn giải của bài speech**, không thay đổi nguyên văn 1925.
-- Khi thêm hoặc sửa một câu, đối chiếu với tài liệu Word 1925 do người học cung cấp. Khi sửa tiêu đề bài speech, đối chiếu trang PDF tương ứng; không suy ra tiêu đề từ nhãn trên hình.
+## Quy ước nguồn và tiêu đề
+- Chỉ dùng nhan đề trong PDF tiếng Hàn `khaihuyen.pdf` (계시록 실상 10분 스피치 대사) làm tiêu đề trên web. `speech-sections.mjs` lưu 23 phần, gồm hai phần của chương 1, với tiêu đề tiếng Hàn, bản dịch Việt và số trang PDF.
+- `assets/data.json` lưu 404 câu tiếng Việt 1925 và 145 hình. `scenes[].title` là bản dịch nhan đề speech tương ứng; không dùng đề mục in trong Kinh Thánh 1925 làm tiêu đề.
+- Nội dung câu Kinh Thánh 1925 vẫn là nguồn chuẩn cho đáp án. Ảnh minh họa giữ nguyên theo nguồn; chữ nằm sẵn trong ảnh không phải tiêu đề web.
