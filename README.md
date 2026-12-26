@@ -11,3 +11,8 @@
 6. Kiểm tra đăng nhập Google trên máy tính và điện thoại, tạo một lượt đọc, tải lại và xem lịch sử. Kiểm tra hai tài khoản khác nhau không chia sẻ dữ liệu.
 
 Dữ liệu riêng nằm ở `learning_progress/{uid}`, Firebase Security Rules chỉ cho phép chính tài khoản đó đọc/ghi. Chế độ khách hoạt động khi chưa cấu hình. Màn hình hiển thị 500 hoạt động gần nhất; thời gian tính từ thao tác đọc/kiểm tra hoàn tất, không tính cửa sổ ẩn.
+
+## Hai nguồn hiển thị riêng
+- `assets/data.json` chứa 404 câu nguyên văn tiếng Việt 1925 và các hình Việt hóa. `title` của mỗi hình là **nhãn hình ghi nhớ**, không phải nhan đề của bài speech.
+- `speech-sections.mjs` chép 23 nhan đề (chương 1 chia hai phần) từ các trang mở đầu phần trong file PDF tiếng Hàn `khaihuyen.pdf` do người học cung cấp; mỗi mục có số trang, tiêu đề tiếng Hàn và bản dịch Việt. Đây là **tiêu đề diễn giải của bài speech**, không thay đổi nguyên văn 1925.
+- Khi thêm hoặc sửa một câu, đối chiếu với tài liệu Word 1925 do người học cung cấp. Khi sửa tiêu đề bài speech, đối chiếu trang PDF tương ứng; không suy ra tiêu đề từ nhãn trên hình.
