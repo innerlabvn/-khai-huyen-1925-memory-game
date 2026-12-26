@@ -16,3 +16,6 @@ Dữ liệu riêng nằm ở `learning_progress/{uid}`, Firebase Security Rules 
 - Chỉ dùng nhan đề trong PDF tiếng Hàn `khaihuyen.pdf` (계시록 실상 10분 스피치 대사) làm tiêu đề trên web. `speech-sections.mjs` lưu 23 phần, gồm hai phần của chương 1, với tiêu đề tiếng Hàn, bản dịch Việt và số trang PDF.
 - `assets/data.json` lưu 404 câu tiếng Việt 1925 và 145 hình. `scenes[].title` là bản dịch nhan đề speech tương ứng; không dùng đề mục in trong Kinh Thánh 1925 làm tiêu đề.
 - Nội dung câu Kinh Thánh 1925 vẫn là nguồn chuẩn cho đáp án. Ảnh minh họa giữ nguyên theo nguồn; chữ nằm sẵn trong ảnh không phải tiêu đề web.
+
+## Trò luyện ghi nhớ
+Chín chế độ gồm nhìn hình đọc thuộc, điền từ, gõ nguyên văn, sắp xếp cụm, nhớ địa chỉ, che dần câu, gợi ý chữ đầu, ghép câu với địa chỉ và thử thách toàn chương. Những gợi ý chỉ lấy từ câu nguồn. Trò có gợi ý ghi nhận luyện tập và lịch ôn nhưng không tự tăng mức thuộc nguyên văn; mức thuộc chỉ tăng với bài gõ không gợi ý hoặc tự đọc thuộc được xác nhận. Từng câu có lộ trình quan sát hình, chia cụm và móc từ đầu cụm, ghi liên tưởng cá nhân, che câu tự đọc, kiểm tra nguyên văn.
