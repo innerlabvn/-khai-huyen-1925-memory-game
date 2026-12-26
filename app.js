@@ -1,5 +1,6 @@
 import {fadeCue, initialsCue, addressChoices} from "./memory-games.mjs";
 import {speechSections, speechFor} from "./speech-sections.mjs";
+import {meaningFor} from "./speech-meaning.mjs";
 import {makeBookReader, pagesFor} from "./book-reader.mjs";
 import {configured, loadAccount, saveAccount, login, logout} from "./firebase-account.js";
 import {emptyState as empty, blankRecord, cleanState, cleanEvent, applyEvent} from "./progress-core.mjs";
@@ -74,7 +75,7 @@ const button=(label,act,variant="")=>'<button class="btn '+variant+'" data-act="
 const badge=(s,type="")=>'<span class="badge '+type+'">'+esc(s)+'</span>';
 const bar=p=>'<div class="track"><i style="width:'+p+'%"></i></div>';
 function metric(label,val,desc){return '<div class="card metric"><label>'+esc(label)+'</label><b>'+esc(val)+'</b><small>'+esc(desc)+'</small></div>'}
-function speechBox(section){return '<div class="card panel speech-source"><p class="kicker">TIÊU ĐỀ BÀI SPEECH TIẾNG HÀN · DIỄN GIẢI</p><h2 lang="ko">'+esc(section.ko)+'</h2><p><b>Bản dịch tiêu đề:</b> '+esc(section.vi)+'</p><small>Khải Huyền '+section.chapter+(section.from?' : '+section.from+'–'+section.to:'')+' · PDF tiếng Hàn “계시록 실상 10분 스피치 대사”, trang '+section.page+'. Tiêu đề diễn giải; nguyên văn câu Kinh Thánh 1925 được hiển thị riêng.</small></div>'}
+function speechBox(section){let meaning=meaningFor(section.chapter,section.from||1);return '<div class="card panel speech-source"><p class="kicker">NỘI DUNG SPEECHY 10 PHÚT · DIỄN GIẢI</p><h2 lang="ko">'+esc(section.ko)+'</h2><p><b>Bản dịch tiêu đề:</b> '+esc(section.vi)+'</p>'+(meaning?'<div class="speech-meaning"><strong>Ý chính — bản dịch tiếng Việt</strong><p>'+esc(meaning.text)+'</p></div>':'')+'<small>Khải Huyền '+section.chapter+(section.from?' : '+section.from+'–'+section.to:'')+' · Tài liệu tiếng Hàn “계시록 실상 10분 스피치 대사”, trang bản quét '+section.page+'. Đây là ý chính theo tài liệu Speechy; phần nguyên văn Kinh Thánh 1925 được hiển thị riêng. Các đoạn thuyết trình chi tiết đang được đối chiếu trước khi bổ sung.</small></div>'}
 function chapterCard(c){let s=chs(c)[0],v=chv(c),m=v.filter(x=>mastery(x.id)).length;return '<button class="chapter-card" data-act="chapter:'+c+'"><div class="thumb"><img loading="lazy" src="'+esc(s.image)+'" alt=""></div><div class="chapter-body"><strong>Chương '+c+' · '+esc(titles[c-1])+'</strong><small>'+v.length+' câu · '+chs(c).length+' hình</small><div class="chapter-meta"><span>'+m+'/'+v.length+' câu đã thuộc</span><b>'+pct(m,v.length)+'%</b></div>'+bar(pct(m,v.length))+'</div></button>'}
 function modeCard(m){return '<button class="card mode" data-act="mode:'+m[0]+'"><span class="mode-icon">'+m[1]+'</span><h3>'+esc(m[2])+'</h3><p>'+esc(m[3])+'</p></button>'}
 function nav(n){takeClock();view=n;quiz=null;activeCh=0;if(location.hash!==("#"+n)){location.hash=n;return}render()}
