@@ -1,5 +1,5 @@
 export const COUNTS=[20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21];
-export const MODES=["recall","blank","type","order","address","exam"];
+export const MODES=["recall","blank","type","order","address","fade","initials","match","exam"];
 export const blankRecord=()=>({attempts:0,correct:0,wrong:0,level:0,due:0,seen:false});
 export const emptyState=()=>({version:1,records:{},xp:0,days:[],last:null,history:[],totalMs:0,answerMs:0,timedAnswers:0,activityCount:0,daily:{}});
 const int=(v,max=1e9)=>Number.isFinite(v)?Math.min(max,Math.max(0,Math.round(v))):0;
